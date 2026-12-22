@@ -1,6 +1,8 @@
 package soft.shuban.com.audioplayer;
 
 import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.os.Build;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -128,10 +130,14 @@ public class MainActivity extends AppCompatActivity {
         mediaPlayer = player;
 
         try {
-            player.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build());
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                player.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build());
+            } else {
+                player.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            }
 
             player.setOnPreparedListener(preparedPlayer -> {
                 if (mediaPlayer != preparedPlayer) return;
@@ -233,7 +239,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void releasePlayer() {
-        handler.removeCallbacks(progressRunnable);
         if (mediaPlayer != null) {
             try {
                 mediaPlayer.setOnPreparedListener(null);
@@ -247,7 +252,6 @@ public class MainActivity extends AppCompatActivity {
             mediaPlayer = null;
         }
         isPrepared = false;
-        handler.post(progressRunnable);
     }
 
     private String formatTime(int milliseconds) {
