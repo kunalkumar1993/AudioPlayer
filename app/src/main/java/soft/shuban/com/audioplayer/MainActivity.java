@@ -1,5 +1,6 @@
 package soft.shuban.com.audioplayer;
 
+import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.os.Build;
@@ -27,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private Button pauseButton;
     private Button stopButton;
     private Button loadButton;
+    private Button pickFileButton;
     private SeekBar seekBar;
     private TextView titleText;
     private TextView currentTimeText;
@@ -38,6 +40,8 @@ public class MainActivity extends AppCompatActivity {
     private boolean userSeeking = false;
 
     // Public sample MP3 used as the initial demo source. Replace it with your own URL.
+    private static final int REQUEST_PICK_AUDIO = 100;
+
     private static final String SAMPLE_AUDIO_URL =
             "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
 
@@ -67,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
         pauseButton = findViewById(R.id.buttonPause);
         stopButton = findViewById(R.id.buttonStop);
         loadButton = findViewById(R.id.buttonLoad);
+        pickFileButton = findViewById(R.id.buttonPickFile);
         seekBar = findViewById(R.id.seekBar);
         titleText = findViewById(R.id.titleText);
         currentTimeText = findViewById(R.id.currentTimeText);
@@ -75,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
         audioUrlInput.setText(SAMPLE_AUDIO_URL);
 
         loadButton.setOnClickListener(v -> loadAudio(audioUrlInput.getText().toString().trim()));
+        pickFileButton.setOnClickListener(v -> pickLocalAudio());
         playButton.setOnClickListener(v -> playAudio());
         pauseButton.setOnClickListener(v -> pauseAudio());
         stopButton.setOnClickListener(v -> stopAudio());
@@ -107,6 +113,25 @@ public class MainActivity extends AppCompatActivity {
 
         handler.post(progressRunnable);
         loadAudio(SAMPLE_AUDIO_URL);
+    }
+
+    private void pickLocalAudio() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("audio/*");
+        startActivityForResult(intent, REQUEST_PICK_AUDIO);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_PICK_AUDIO && resultCode == RESULT_OK && data != null) {
+            Uri audioUri = data.getData();
+            if (audioUri != null) {
+                loadAudio(audioUri.toString());
+                titleText.setText("Loading selected audio…");
+            }
+        }
     }
 
     private void loadAudio(String source) {
