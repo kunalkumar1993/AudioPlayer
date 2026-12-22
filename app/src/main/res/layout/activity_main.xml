@@ -59,7 +59,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Load audio" />
+            android:text="Stream from URL" />
+
+        <Button
+            android:id="@+id/buttonPickFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose local audio file" />
 
         <TextView
             android:layout_width="match_parent"
