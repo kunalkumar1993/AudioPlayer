@@ -6,7 +6,7 @@
 
 ## Features
 
-- Play audio from a direct HTTP(S) URL.
+- Play audio from a direct HTTPS URL.
 - Pick an audio file from the device using the Android document picker.
 - Play, pause, stop, and replay audio.
 - Seek through a track with a progress bar.
@@ -34,7 +34,7 @@
 
 ## How to Use
 
-**Stream audio:** Enter a direct URL to an audio file in the source field and tap **Stream from URL**. The sample screen is prefilled with a public MP3 demo URL; replace it with an audio URL you control when testing.
+**Stream audio:** Enter a direct HTTPS URL to an audio file in the source field and tap **Stream from URL**. The sample screen is prefilled with a public MP3 demo URL; replace it with an HTTPS audio URL you control when testing. Cleartext HTTP is disabled by default in the app manifest.
 
 **Play a local file:** Tap **Choose local audio file** and select an audio file using the Android file picker.
 
